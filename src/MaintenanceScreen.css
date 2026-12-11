@@ -36,6 +36,42 @@
     margin: 0.5rem 0 0;
 }
 
+.responsive-svg-example {
+    display: block;
+    width: min(100%, 240px);
+    height: auto;
+    margin: 1rem auto 0;
+}
+
+.open-modal-button {
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: #174ea6;
+    color: #fff;
+    cursor: pointer;
+}
+
+.maintenance-modal-content {
+    display: grid;
+    gap: 1rem;
+}
+
+.maintenance-modal-content p {
+    margin: 0;
+}
+
+.maintenance-modal-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #f4f6f8;
+}
+
 .bottomcard {
     position: absolute;
     left: 50%;
@@ -77,4 +113,49 @@
     justify-items: center;
     align-content: center;
     margin: 10px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        padding-top: 17vh;
+    }
+
+    .background-logo {
+        width: 94%;
+        max-height: 50vh;
+        border-radius: 32px 32px 0 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: 14vh 1rem 0;
+    }
+
+    .screen-content {
+        width: 100%;
+    }
+
+    .logo {
+        width: min(130px, 42vw);
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .maintenance-modal-grid {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .background-logo {
+        width: 100%;
+        max-height: 48vh;
+        border-radius: 28px 28px 0 0;
+    }
 }

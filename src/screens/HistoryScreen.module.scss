@@ -1,0 +1,25 @@
+.historyScreen {
+  display: grid;
+  min-height: 100vh;
+  place-items: start center;
+  padding: clamp(24px, 6vw, 72px) 20px;
+  box-sizing: border-box;
+  background: #f3f6fb;
+}
+
+.historyContent {
+  width: min(100%, 720px);
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(24 39 54 / 8%);
+  box-sizing: border-box;
+}
+
+.heading {
+  margin: 0 0 24px;
+  color: #243146;
+  font-size: 24px;
+  font-weight: 600;
+}

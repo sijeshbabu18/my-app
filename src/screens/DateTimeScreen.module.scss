@@ -1,0 +1,440 @@
+.dateTimeScreen {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+  box-sizing: border-box;
+  background: #f3f6fb;
+}
+
+.pickerArea {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.languageSwitcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.languageButton {
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #174ea6;
+  border-radius: 6px;
+  background: #fff;
+  color: #174ea6;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #174ea6;
+    outline-offset: 2px;
+  }
+}
+
+.insightsPanel {
+  min-height: 100vh;
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 32px);
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #f1f2f8 0%, #f8f8fb 100%);
+  color: #20243a;
+}
+
+.insightsTitle,
+.questions [role="heading"] {
+  margin: 0;
+  color: #25283a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.insightsTitle {
+  margin-bottom: 18px;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.biometricsCard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 220px;
+  padding: 22px 18px;
+  border: 1px solid #dfe1e9;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+  box-sizing: border-box;
+}
+
+.biometricsCopy {
+  max-width: 225px;
+}
+
+.cardEyebrow {
+  margin: 4px 0 12px;
+  color: #4a5060;
+  font-size: 0.9rem;
+}
+
+.biometricsMessage {
+  margin: 0;
+  color: #2e3343;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.lockLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #293149;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.lockLink svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.fingerprint {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  margin-top: 2px;
+  stroke: #348f70;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.fingerprint path:nth-child(-n + 4) {
+  stroke: #5865a5;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 4px 0;
+}
+
+.metric {
+  display: flex;
+  min-width: 0;
+  min-height: 108px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: #fff;
+  color: #646a79;
+  text-align: center;
+}
+
+.metricLabel {
+  order: 1;
+  margin-top: 5px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.metricValue {
+  order: 0;
+  margin: 0;
+  color: #25283a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.metricPeriod {
+  order: 2;
+  margin-top: 2px;
+  font-size: 0.72rem;
+}
+
+.questions {
+  margin-top: 66px;
+}
+
+.questions [role="heading"] {
+  margin-bottom: 18px;
+  font-size: 1.55rem;
+}
+
+.faq {
+  padding: 0 16px;
+  border-top: 1px solid #e1e3eb;
+  color: #323747;
+}
+
+.faq:last-child {
+  border-bottom: 1px solid #e1e3eb;
+}
+
+.faq [role="button"] {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.faq [role="button"] svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #74798a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 160ms ease;
+}
+
+.faq [role="button"][aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.faq > div:not([role="button"]) {
+  margin: 0 0 16px;
+  color: #6a7080;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.timePicker {
+  width: min(100%, 18rem);
+
+  &:global(.ant-picker:hover) {
+    border-color: #174ea6;
+  }
+
+  :global(.ant-picker-input) {
+    height: 40px;
+  }
+}
+
+.timePickerPanelWrapper {
+  --time-picker-column-gap: 23px;
+
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  flex-direction: column;
+
+  :global(.ant-picker-time-panel-layout) {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+  }
+
+  :global(.ant-picker-panel-layout) {
+    width: 100%;
+    padding: 0 13px 13px;
+    box-sizing: border-box;
+  }
+
+  :global(.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panel-layout) {
+    border: 1px solid #d9e0ea;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  :global(.ant-picker-dropdown .ant-picker-panel > .ant-picker-time-panel) {
+    height: 373px;
+    padding-left: 7px;
+  }
+
+  :global(.ant-picker-time-panel-column) {
+    position: relative;
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: auto;
+    box-sizing: border-box;
+    border-radius: 4px;
+    scrollbar-width: none;
+    transition: none;
+
+    &:not(:first-child) {
+      border-left: 1px dashed #d9e0ea;
+    }
+
+    &::before {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      flex: 0 0 30px;
+      width: 100%;
+      box-sizing: border-box;
+      background: #fff;
+      color: #17243b;
+      line-height: 30px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    &[data-type='hour']::before {
+      content: "HH";
+    }
+
+    &[data-type='minute']::before {
+      content: "MM";
+    }
+
+    &[data-type='second']::before {
+      content: "SS";
+    }
+
+    > li {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    > li :global(.ant-picker-time-panel-cell-inner) {
+      width: 100%;
+      padding-inline: 0;
+      box-sizing: border-box;
+      border-radius: 8px;
+      background: #f3f6fb;
+      text-align: center;
+    }
+
+    > li:global(.ant-picker-time-panel-cell-selected) :global(.ant-picker-time-panel-cell-inner) {
+      border: 1px solid #8aaee8;
+      background: #eaf2ff;
+    }
+
+    > li:global(.ant-picker-time-panel-cell) :global(.ant-picker-time-panel-cell-inner:hover) {
+      background: #eaf2ff;
+    }
+  }
+
+  :global(.ant-picker-time-panel-column[data-type='hour']) {
+    grid-column: 1;
+    flex: none;
+    width: auto;
+    min-width: 0;
+  }
+
+  :global(.ant-picker-time-panel-column[data-type='minute']) {
+    grid-column: 2;
+    flex: none;
+    width: auto;
+    min-width: 0;
+  }
+
+  :global(.ant-picker-time-panel-column[data-type='second']) {
+    grid-column: 3;
+    flex: none;
+    width: auto;
+    min-width: 0;
+  }
+
+  :global(.ant-picker-content) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--time-picker-column-gap);
+    margin-right: 0;
+  }
+
+  :global(.ant-picker-time-dropdown ul.ant-picker-ranges) {
+    display: none !important;
+  }
+}
+
+:global(.ant-picker-dropdown .ant-picker-panel-container:has(.ant-picker-footer-extra) .ant-picker-panel-layout),
+:global(.ant-picker-dropdown .ant-picker-panel-container:has(.ant-picker-footer-extra) .ant-picker-panel),
+:global(.ant-picker-dropdown .ant-picker-panel-container:has(.ant-picker-footer-extra) .ant-picker-time-panel),
+:global(.ant-picker-dropdown .ant-picker-panel-container:has(.ant-picker-footer-extra) .ant-picker-content) {
+  width: 100%;
+}
+
+.keyboardStep1 :global(.ant-picker-time-panel-column[data-type='hour']),
+.keyboardStep2 :global(.ant-picker-time-panel-column[data-type='minute']),
+.keyboardStep3 :global(.ant-picker-time-panel-column[data-type='second']) {
+  outline: none;
+}
+
+.timePickerPopup {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  min-width: 100%;
+  padding: 8px 13px 10px;
+  box-sizing: border-box;
+  border-top: 1px solid #f0f0f0;
+}
+
+:global(.ant-picker-dropdown .ant-picker-ok) {
+  display: none !important;
+}
+
+.pickerButton {
+  min-height: 32px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #174ea6;
+  border-radius: 6px;
+  background: #fff;
+  color: #174ea6;
+  cursor: pointer;
+
+  &:disabled {
+    border-color: #d9e0ea;
+    color: #9aa8bc;
+    cursor: not-allowed;
+  }
+}
+
+.chooseButton {
+  background: #174ea6;
+  color: #fff;
+}
+
+.keyboardFocusedButton {
+  outline: 1px solid #174ea6 !important;
+  outline-offset: 1px !important;
+}
+
+@media (max-width: 760px) {
+  .dateTimeScreen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pickerArea {
+    min-height: 52vh;
+  }
+
+  .insightsPanel {
+    min-height: auto;
+    padding: 28px clamp(20px, 6vw, 36px) 40px;
+  }
+
+  .questions {
+    margin-top: 44px;
+  }
+}

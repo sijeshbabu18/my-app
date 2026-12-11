@@ -1,9 +1,7 @@
-import MaintenanceScreen from './MaintenanceScreen';
+import HistoryScreen from "./screens/HistoryScreen";
 
 function App() {
-  return (
-    <MaintenanceScreen />
-  );
+  return <HistoryScreen />;
 }
 
 export default App;

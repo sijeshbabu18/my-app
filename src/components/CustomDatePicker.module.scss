@@ -1,0 +1,70 @@
+.datePickerWrapper {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 6px;
+  color: #3b475c;
+  font-size: 14px;
+}
+
+.required {
+  margin-left: 3px;
+  color: #c62828;
+}
+
+.datePicker {
+  width: 100%;
+}
+
+.error {
+  border-color: #c62828;
+}
+
+.customPanelWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.datePickerPopup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.cancelButton,
+.chooseButton {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid #174ea6;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cancelButton {
+  background: #fff;
+  color: #174ea6;
+}
+
+.chooseButton {
+  background: #174ea6;
+  color: #fff;
+
+  &:disabled {
+    border-color: #d9e0ea;
+    background: #f5f5f5;
+    color: #9aa8bc;
+    cursor: not-allowed;
+  }
+}
+
+.errorText {
+  margin-top: 6px;
+  color: #b3261e;
+  font-size: 12px;
+}
